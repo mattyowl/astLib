@@ -25,14 +25,15 @@ jobs:
             toxenv: py315-test-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install Conda w/ Python ${{ matrix.python-version }}
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
           miniforge-version: latest
-          auto-activate-base: false
+          auto-activate: false
           python-version: ${{ matrix.python-version }}
           channels: conda-forge
+          conda-remove-defaults: true
       - name: Install Dependencies
         shell: bash -el {0}
         run: |
