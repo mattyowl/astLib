@@ -4,9 +4,6 @@ recursive-include astLib/data *
 recursive-include PyWCSTools/wcssubs-3.9.7 *.c*
 recursive-include PyWCSTools/wcssubs-3.9.7 *.h*
 recursive-include PyWCSTools/wcssubs-3.9.7 *.i*
-recursive-include PyWCSTools/wcssubs-3.9.7 Makefile
-recursive-include PyWCSTools/wcssubs-3.9.7 Readme
-recursive-include PyWCSTools/wcssubs-3.9.7 COPYING
 recursive-include PyWCSTools/wcssubs-3.9.7 NEWS
 recursive-include examples/* *.py
 include LICENSE
