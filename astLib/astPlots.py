@@ -16,16 +16,6 @@ from scipy import interpolate
 import matplotlib
 import pylab
 import matplotlib.patches as patches
-import sys
-
-# Handle unicode python 2 and 3
-if sys.version < '3':
-    import codecs
-    def u(x):
-        return codecs.unicode_escape_decode(x)[0]
-else:
-    def u(x):
-        return x
 
 DEC_TICK_STEPS=[{'deg': 1.0/60.0/60.0,  'unit': "s"},
                 {'deg': 2.0/60.0/60.0,  'unit': "s"},
@@ -71,7 +61,7 @@ sexagesimal mode. Dictionary format: {'deg', 'unit'}"""
 DECIMAL_TICK_STEPS=[0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 2.5, 5.0, 10.0, 30.0, 90.0]
 """Defines the possible coordinate label steps on both coordinate axes in decimal degrees mode."""
 
-DEG = u("\N{DEGREE SIGN}")
+DEG = "\N{DEGREE SIGN}"
 
 PRIME = r"$^\prime$"
 
