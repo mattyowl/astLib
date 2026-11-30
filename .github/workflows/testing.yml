@@ -36,7 +36,7 @@ jobs:
       - name: Install Dependencies
         shell: bash -el {0}
         run: |
-          pip install tox-conda
+          pip install tox-conda setuptools
       - name: Set env variables for macOS
         if: matrix.label == 'osx-arm64'
         run: |
