@@ -33,24 +33,3 @@ As of version 0.11.x+, by default the ``astWCS.WCS`` class is using the ``astrop
 PyWCSTools (this allows one to benefit from some features of ``astropy.wcs`` without having to re-write
 code based on ``astWCS.WCS``). To use PyWCSTools instead, set ``useAstropyWCS = False`` when creating a
 ``WCS`` object.
-
-
-Known issues (may no longer be relevant)
-========================================
-
-This may no longer apply, but just in case...
-
-Recent versions of matplotlib (on which astLib depends) now use locale information. On systems where the
-decimal point separator is not '.' (e.g. Germany), the astWCS coordinate conversions routines will give
-strange results if this is not accounted for. As of version 0.3.0, the astWCS module will detect if this is
-the case and print a warning message to the console.
-
-The workaround for this issue is to add the following after importing any python modules that explicitly set
-the locale (such as matplotlib):
-
-.. code-block::
-
-    import locale
-    locale.setlocale(locale.LC_NUMERIC, 'C')
-
-Thanks to Markus Demleitner for pointing this out.

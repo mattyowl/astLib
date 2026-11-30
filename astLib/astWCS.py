@@ -16,6 +16,7 @@ from PyWCSTools import wcs
 import astropy.wcs as apywcs
 import numpy as np
 import locale
+import contextlib
 
 # if True, -1 from pixel coords to be zero-indexed like numpy. If False, use
 # FITS convention.
@@ -26,14 +27,27 @@ to False to make these routines accept/return pixel coords with (1, 1) as the
 origin (i.e. to match the FITS convention, default behaviour prior to astLib
 version 0.3.0)."""
 
-# Check for the locale bug when decimal separator isn't '.' (atof used in
-# libwcs)
-lconv = locale.localeconv()
-if lconv['decimal_point'] != '.':
-    print("WARNING: decimal point separator is not '.' - astWCS coordinate conversions will not work.")
-    print("Workaround: after importing any modules that set the locale (e.g. matplotlib) do the following:")
-    print("   import locale")
-    print("   locale.setlocale(locale.LC_NUMERIC, 'C')")
+#-----------------------------------------------------------------------------
+@contextlib.contextmanager
+def _CNumericLocale():
+    """Temporarily sets LC_NUMERIC to 'C', restoring the previous setting on exit.
+
+    WCSTools parses FITS header values with the C library's atof(), which
+    honours the locale - under a locale whose decimal separator is not '.'
+    (e.g. de_DE) a value like 150.123 would be read as 150.0. Only LC_NUMERIC
+    is changed, and only for the duration of the block, so the locale seen by
+    other code (e.g. matplotlib tick label formatting) is unaffected.
+
+    """
+    oldLocale = locale.setlocale(locale.LC_NUMERIC)
+    if oldLocale == 'C':
+        yield
+        return
+    try:
+        locale.setlocale(locale.LC_NUMERIC, 'C')
+        yield
+    finally:
+        locale.setlocale(locale.LC_NUMERIC, oldLocale)
 
 #-----------------------------------------------------------------------------
 class WCS:
@@ -169,7 +183,9 @@ class WCS:
 
         if self.useAstropyWCS == True:
             self.AWCS = apywcs.WCS(self.header, naxis = self.naxis) # For astropy.wcs shim
-        self.WCSStructure = wcs.wcsinit(cardstring)
+        # wcsinit parses the header text, which is locale-sensitive (see _CNumericLocale)
+        with _CNumericLocale():
+            self.WCSStructure = wcs.wcsinit(cardstring)
 
 
     def getCentreWCSCoords(self):

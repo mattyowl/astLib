@@ -37,6 +37,9 @@ jobs:
         shell: bash -el {0}
         run: |
           pip install tox-conda setuptools
+      - name: Generate a comma-decimal locale for the astWCS locale test
+        if: runner.os == 'Linux'
+        run: sudo locale-gen de_DE.UTF-8
       - name: Set env variables for macOS
         if: matrix.label == 'osx-arm64'
         run: |
