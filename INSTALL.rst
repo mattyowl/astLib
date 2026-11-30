@@ -1,51 +1,34 @@
 astLib requires:
 
 * Python 3.10+
-* Astropy 6.1+ - http://www.astropy.org
+* Astropy 6.1+ - https://www.astropy.org
 * Numpy 2.0+ - https://numpy.org
 * SciPy 1.13+ - https://scipy.org
 * Matplotlib 3.8.4+ - https://matplotlib.org
 
-Optional:
-   
-* Python Imaging Library - http://www.pythonware.com/products/pil (tested on version 1.1.7)
+These are installed automatically by ``pip`` if they are not already present.
 
-Other versions of the software listed above are likely to work.
+astLib includes a C extension (PyWCSTools), which is compiled during installation, so a C
+compiler is also needed (e.g., ``gcc`` on Linux, or the Xcode Command Line Tools on macOS).
 
-You can install astLib via pip:
-
-.. code-block::
-
-   pip install astLib --user
-
-
-You may also install using the standard ``setup.py`` script, e.g., as root:
+You can install astLib via pip, ideally inside a virtual environment:
 
 .. code-block::
 
-   sudo python setup.py install
+   python -m venv astlib-env
+   source astlib-env/bin/activate
+   pip install astLib
 
-
-Alternatively, 
-
-.. code-block::
-
-   python setup.py install --user
-
-
-will install ``astLib`` under ``$HOME/.local`` (on Ubuntu), and in some other default location on Mac.
-
-You can also use the ``--prefix`` option, e.g.,
+or into an existing conda environment:
 
 .. code-block::
 
-   python setup.py install --prefix=$HOME/local
+   pip install astLib
 
-
-and then add, e.g., ``$HOME/local/lib/python3.6/site-packages`` to 
-$PYTHONPATH (adjust the path according to your Python version number).
+To install the latest development version from the source code instead:
 
 .. code-block::
 
-   export PYTHONPATH=$HOME/local/lib/python3.6/site-packages:$PYTHONPATH
-
+   git clone https://github.com/mattyowl/astLib.git
+   cd astLib
+   pip install .
