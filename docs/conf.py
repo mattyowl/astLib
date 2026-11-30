@@ -19,7 +19,7 @@ from astLib import __version__
 # -- Project information -----------------------------------------------------
 
 project = 'astLib'
-copyright = '2025, Matt Hilton & Steven Boada'
+copyright = '2007-2026, Matt Hilton & Steven Boada'
 author = 'Matt Hilton & Steven Boada'
 
 
