@@ -1,7 +1,5 @@
 """Module for producing astronomical plots.
 
-(c) 2007-2024 Matt Hilton
-
 This module provides the matplotlib powered ImagePlot class, which is designed to be flexible.
 ImagePlots can have RA, Dec. coordinate axes, contour overlays, and have objects marked in them,
 using WCS coordinates. RGB plots are supported too.

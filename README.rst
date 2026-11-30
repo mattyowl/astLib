@@ -3,7 +3,7 @@
 **astLib** provides some tools for research astronomers who use Python.
 
 * **Documentation:** https://astlib.readthedocs.io
-* **License:** `LGPL <LICENSE>`_
+* **License:** `LGPL v2.1 <https://github.com/mattyowl/astLib/blob/main/LICENSE>`_
 * **Authors:** Matt Hilton & Steven Boada + `contributors <https://github.com/mattyowl/astLib/graphs/contributors?all=1>`_
 * **Installation:** ``pip install astLib``
 * **Support:** Please use the `GitHub issues page <https://github.com/mattyowl/astLib/issues>`_,

@@ -45,12 +45,12 @@ decimal point separator is not '.' (e.g. Germany), the astWCS coordinate convers
 strange results if this is not accounted for. As of version 0.3.0, the astWCS module will detect if this is
 the case and print a warning message to the console.
 
-The workaround for this issue is to add the following after importing any python modules that expicitly set
+The workaround for this issue is to add the following after importing any python modules that explicitly set
 the locale (such as matplotlib):
 
 .. code-block::
 
     import locale
-    locale.setlocale(locale.LC_NUMERIC, 'C')"
+    locale.setlocale(locale.LC_NUMERIC, 'C')
 
 Thanks to Markus Demleitner for pointing this out.

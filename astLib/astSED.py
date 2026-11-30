@@ -1,7 +1,5 @@
 """Module for performing calculations on Spectral Energy Distributions (SEDs).
 
-(c) 2007-2013 Matt Hilton
-
 This module provides classes for manipulating SEDs, in particular the Bruzual & Charlot 2003, Maraston
 2005, and Percival et al 2009 stellar population synthesis models are currently supported. Functions are
 provided for calculating the evolution of colours and magnitudes in these models with redshift etc., and

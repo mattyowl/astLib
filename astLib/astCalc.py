@@ -1,9 +1,5 @@
 """Module for performing common calculations.
 
-(c) 2007-2011 Matt Hilton
-
-(c) 2013-2014 Matt Hilton & Steven Boada
-
 The focus in this module is at present on calculations of distances in a given
 cosmology. The parameters for the cosmological model are set using the
 variables OMEGA_M0, OMEGA_L0, OMEGA_R0, H0 in the module namespace.

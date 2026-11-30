@@ -1,14 +1,10 @@
 """Module for performing statistical calculations.
 
-(c) 2007-2012 Matt Hilton
-
-(c) 2013-2014 Matt Hilton & Steven Boada
-
 This module (as you may notice) provides very few statistical routines. It does, however, provide
 biweight (robust) estimators of location and scale, as described in Beers et al. 1990 (AJ, 100,
 32), in addition to a robust least squares fitting routine that uses the biweight transform.
 
-Some routines may fail if they are passed lists with few items and encounter a `divide by zero'
+Some routines may fail if they are passed lists with few items and encounter a 'divide by zero'
 error. Where this occurs, the function will return None. An error message will be printed to the
 console when this happens if astStats.REPORT_ERRORS=True (the default). Testing if an
 astStats function returns None can be used to handle errors in scripts.
