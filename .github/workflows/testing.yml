@@ -18,17 +18,11 @@ jobs:
             os: ubuntu-22.04
             python-version: '3.10'
             toxenv: py310-test-oldest
-          - name: macOS 14
-            os: macos-14
-            label: osx-64
-            python-version: '3.10'
-            toxenv: py310-test-latest
-          # - name: macOS 13
-          #   os: macos-13
-          #   label: osx-64
-          #   python-version: '3.12'
-          #   miniconda-version: "latest"
-          #   toxenv: py312-test-latest
+          - name: macOS 26
+            os: macos-26
+            label: osx-arm64
+            python-version: '3.12'
+            toxenv: py312-test-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,7 +38,7 @@ jobs:
         run: |
           pip install tox-conda
       - name: Set env variables for macOS
-        if: matrix.label == 'osx-64'
+        if: matrix.label == 'osx-arm64'
         run: |
           echo "DYLD_FALLBACK_LIBRARY_PATH=${CONDA_PREFIX}/lib" >> $GITHUB_ENV
           SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
