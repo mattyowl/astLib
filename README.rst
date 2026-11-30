@@ -11,13 +11,13 @@
 
 **astLib** is divided into several modules:
 
-* :mod:`astLib.astCalc`   (general calculations, e.g. luminosity distance etc.)
-* :mod:`astLib.astCoords` (coordinate conversions etc.)
-* :mod:`astLib.astImages` (clip sections from .fits etc.)
-* :mod:`astLib.astPlots`  (provides a flexible image plot class, e.g. plot image with catalogue objects overlaid)
-* :mod:`astLib.astSED`    (calculate colours, magnitudes from stellar population models or spectral templates, fit photometric observations using stellar population models etc.)
-* :mod:`astLib.astStats`  (statistics, e.g. biweight location/scale estimators etc.)
-* :mod:`astLib.astWCS`    (routines for using FITS World Coordinate System information)
+* ``astLib.astCalc``   (general calculations, e.g. luminosity distance etc.)
+* ``astLib.astCoords`` (coordinate conversions etc.)
+* ``astLib.astImages`` (clip sections from .fits etc.)
+* ``astLib.astPlots``  (provides a flexible image plot class, e.g. plot image with catalogue objects overlaid)
+* ``astLib.astSED``    (calculate colours, magnitudes from stellar population models or spectral templates, fit photometric observations using stellar population models etc.)
+* ``astLib.astStats``  (statistics, e.g. biweight location/scale estimators etc.)
+* ``astLib.astWCS``    (routines for using FITS World Coordinate System information)
 
 The astWCS module is a higher level interface to PyWCSTools, a simple `SWIG <https://www.swig.org>`_ wrapping
 of some of the routines from `WCSTools <http://tdc-www.harvard.edu/software/wcstools/>`_ by Jessica Mink. It is
