@@ -1,10 +1,10 @@
 astLib requires:
 
-* Python (tested on versions 3.6+)
-* Astropy - http://www.astropy.org (tested on version 3.2.1)
-* Numpy - http://numpy.scipy.org (tested on version 1.18.1)
-* SciPy - http://scipy.org (tested on version 1.3.1)
-* Matplotlib - http://matplotlib.sourceforge.net (tested on version 3.1.1)
+* Python 3.10+
+* Astropy 6.1+ - http://www.astropy.org
+* Numpy 2.0+ - https://numpy.org
+* SciPy 1.13+ - https://scipy.org
+* Matplotlib 3.8.4+ - https://matplotlib.org
 
 Optional:
    

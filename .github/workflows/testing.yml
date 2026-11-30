@@ -16,8 +16,8 @@ jobs:
             toxenv: py312-test-all-latest-cov
           - name: oldest supported versions
             os: ubuntu-22.04
-            python-version: '3.8'
-            toxenv: py38-test-oldest
+            python-version: '3.10'
+            toxenv: py310-test-oldest
           - name: macOS 14
             os: macos-14
             label: osx-64
